@@ -1,0 +1,26 @@
+# Environment file with secrets
+.env
+
+# UniFi data directory (contains database, backups, config)
+data/
+
+# Log files
+logs/
+
+# Runtime files
+run/
+
+# Backup files
+*.tar.gz
+backup/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

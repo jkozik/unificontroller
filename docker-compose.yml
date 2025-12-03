@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  unifi:
+    image: jacobalberty/unifi:latest
+    container_name: unifi-controller
+    restart: unless-stopped
+    # Refers to the .env file in the same directory as this YAML file
+    env_file:
+      - .env
+    ports:
+      - "8443:8443"
+      - "8081:8080"
+      - "3478:3478/udp"
+      - "10001:10001/udp"
+
+    volumes:
+      # Use relative paths (e.g., ./data refers to /home/jkozik/projects/unifi/data)
+      - ./data:/var/lib/unifi
+      - ./logs:/var/log/unifi
+      - ./run:/var/run/unifi
+
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+          cpus: '1.5'
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -k -f https://localhost:8443/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+
+
